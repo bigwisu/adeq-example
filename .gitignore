@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# Session logs hold participant text. Never publish them.
+logs/
+*.db
+.DS_Store
