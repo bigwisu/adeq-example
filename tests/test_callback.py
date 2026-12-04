@@ -1,18 +1,20 @@
 """Test the ADK callback with stand-in objects. Skipped when google-adk is not installed."""
 
+import importlib
 import json
+import os
 from types import SimpleNamespace
 
 import pytest
 
 pytest.importorskip("google.adk")
 
-import os
-
 os.environ.setdefault("GOOGLE_API_KEY", "test")
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "FALSE")
 
-from example_org import agent  # noqa: E402
+# Tests the agent folder named by ADEQ_AGENT_DIR (default: example_org).
+# The copy must keep the names LOG_PATH and after_model_callback.
+agent = importlib.import_module(os.getenv("ADEQ_AGENT_DIR", "example_org") + ".agent")
 
 
 def make(reply_text, user_text="4"):
